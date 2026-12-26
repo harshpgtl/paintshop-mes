@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS detection_log;
+DROP TABLE IF EXISTS sap_map;
+DROP TABLE IF EXISTS users;

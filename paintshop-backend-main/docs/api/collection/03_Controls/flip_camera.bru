@@ -1,0 +1,28 @@
+meta {
+  name: Flip Camera
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/flip
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "cam": "cam1",
+    "flip_h": false,
+    "flip_v": false
+  }
+}
+
+docs {
+  Applies horizontal or vertical mirroring to camera orientation.
+}

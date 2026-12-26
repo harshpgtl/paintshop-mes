@@ -1,0 +1,19 @@
+meta {
+  name: Toggle AI Inference
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/ai
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Toggles continuous YOLO part classification and CIELAB color extraction across both camera feeds.
+}

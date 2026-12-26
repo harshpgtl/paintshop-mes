@@ -1,0 +1,13 @@
+{
+  "camera_id": "cam1",
+  "lens_focal_length_mm": 2.8,
+  "camera_matrix": [
+    [1404.0, 0.0, 540.0],
+    [0.0, 1404.0, 960.0],
+    [0.0, 0.0, 1.0]
+  ],
+  "dist_coeffs": [-0.28, 0.08, 0.0, 0.0, 0.0],
+  "resolution": [1080, 1920],
+  "reprojection_error": 0.22,
+  "calibrated_at": "2026-11-21T14:00:00Z"
+}

@@ -1,0 +1,17 @@
+part_detector:
+  path: models/best.pt
+  name: part_detector
+  version: 4.0.0-safety-optim
+  enabled: true
+
+paint_classifier:
+  path: ""
+  name: paint_classifier
+  version: 1.0.0
+  enabled: false
+
+size_classifier:
+  path: ""
+  name: size_classifier
+  version: 1.0.0
+  enabled: false

@@ -1,0 +1,23 @@
+meta {
+  name: Toggle Production Mode
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/production
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Toggles the background production inference loop between production and stream_only modes.
+}

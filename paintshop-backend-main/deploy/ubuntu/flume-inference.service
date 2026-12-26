@@ -1,0 +1,20 @@
+[Unit]
+Description=Flume Vision 24x7 Inference Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/flume
+Environment=FLUME_ENV=production
+Environment=DATA_DIR=/mnt/data/PaintShopData
+ExecStart=/opt/flume/venv/bin/python app.py --port 8000
+Restart=always
+RestartSec=3
+AllowedCPUs=0-7
+CPUWeight=200
+MemoryMin=6G
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

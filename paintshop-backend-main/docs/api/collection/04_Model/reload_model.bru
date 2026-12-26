@@ -1,0 +1,32 @@
+meta {
+  name: Hot-Swap Model
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/model/reload
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "model_path": "models/model.pt"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.swap_us: isDefined
+}
+
+docs {
+  Performs sub-millisecond atomic in-memory model hot-swap with graph warmup and zero dropped frames.
+}

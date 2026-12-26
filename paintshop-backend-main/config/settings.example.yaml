@@ -1,0 +1,56 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  run_mode: "production"
+  environment: "production"
+
+model:
+  name: "yolo11n"
+  version: "4.0.0-safety-optim"
+  path: "models/best.pt"
+  confidence_threshold: 0.60
+  device: "auto"
+  warmup_iterations: 2
+
+recording:
+  enabled: true
+  segment_mins: 15
+  fps: 20.0
+
+storage:
+  data_dir: "/mnt/data/PaintShopData"
+
+cam1:
+  id: "cam1"
+  name: "Front Camera"
+  ip: "192.168.1.13"
+  port: 554
+  rtsp_url: "rtsp://USER:PASS@192.168.1.13:554/media/video2"
+  record_rtsp_url: "rtsp://USER:PASS@192.168.1.13:554/unicast/c1/s0/live"
+  rotation: 270
+  flip_h: false
+  flip_v: false
+
+cam2:
+  id: "cam2"
+  name: "Back Camera"
+  ip: "192.168.1.14"
+  port: 554
+  rtsp_url: "rtsp://USER:PASS@192.168.1.14:554/media/video2"
+  record_rtsp_url: "rtsp://USER:PASS@192.168.1.14:554/unicast/c1/s0/live"
+  rotation: 270
+  flip_h: false
+  flip_v: false
+
+deduplication:
+  enabled: true
+  shared_classes:
+    - "sidel_20"
+  homography_path: "config/calibration/cam2_to_cam1_homography.json"
+  mirror_x: false
+  offset_u: 0.0
+  offset_v: 0.0
+  time_window_sec: 0.35
+  dist_threshold: 0.14
+  scale_threshold: 0.22
+  min_track_hits: 8

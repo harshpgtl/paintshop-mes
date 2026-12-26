@@ -1,0 +1,26 @@
+meta {
+  name: Station Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: isDefined
+  res.body.cam1: isDefined
+  res.body.cam2: isDefined
+}
+
+docs {
+  Returns complete real-time station health, dual camera FPS and status, model state, and GPU/disk telemetry.
+}

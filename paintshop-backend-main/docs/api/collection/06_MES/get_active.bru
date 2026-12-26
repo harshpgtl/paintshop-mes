@@ -1,0 +1,23 @@
+meta {
+  name: Get Active Detections
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/mes/active
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Returns live active part detections currently under cam1 and cam2 lenses within persistence_sec.
+}

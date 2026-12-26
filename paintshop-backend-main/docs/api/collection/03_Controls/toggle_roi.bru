@@ -1,0 +1,42 @@
+meta {
+  name: Toggle ROI Filter
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/roi
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "enabled": true,
+    "cam1": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 1080,
+      "y2": 1920
+    },
+    "cam2": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 1080,
+      "y2": 1920
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Toggles or configures the software region-of-interest (ROI) filter for cam1 and cam2.
+}

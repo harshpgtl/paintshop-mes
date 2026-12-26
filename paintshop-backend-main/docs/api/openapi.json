@@ -1,0 +1,540 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flume Vision MES Station",
+    "version": "1.0.0",
+    "description": "FastAPI vision inspection station API for dual-camera YOLO OBB inference, MJPEG streaming, runtime controls, dataset batches, and MES detection logs."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development"
+    },
+    {
+      "url": "http://192.168.23.85:8000",
+      "description": "HPZ2-G9 AI Workstation"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Service Root",
+        "operationId": "root",
+        "responses": {
+          "200": {
+            "description": "Service status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": { "type": "string", "example": "Flume Vision MES Station" },
+                    "status": { "type": "string", "example": "ok" },
+                    "health": { "type": "string", "example": "/api/v1/health" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Get Station Health",
+        "operationId": "get_health",
+        "responses": {
+          "200": {
+            "description": "Current camera, model, and system health",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StationHealth" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stream/{cam_id}": {
+      "get": {
+        "tags": ["Streams"],
+        "summary": "MJPEG Camera Stream",
+        "operationId": "get_stream",
+        "parameters": [
+          {
+            "name": "cam_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "enum": ["cam1", "cam2"] }
+          },
+          {
+            "name": "ai",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "nullable": true },
+            "description": "Override viewer AI bounding-box overlay for this stream"
+          },
+          {
+            "name": "undistort",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "nullable": true },
+            "description": "Override viewer lens undistortion for this stream"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Multipart MJPEG video stream",
+            "content": {
+              "multipart/x-mixed-replace; boundary=frame": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown camera identifier"
+          }
+        }
+      }
+    },
+    "/api/v1/controls/ai": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Toggle Viewer AI Overlay",
+        "operationId": "toggle_ai",
+        "description": "Toggles AI detection overlay in the web viewer while production inference runs continuously.",
+        "responses": {
+          "200": {
+            "description": "Updated viewer AI state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "viewer_ai": { "type": "boolean" },
+                    "ai_enabled": { "type": "boolean" },
+                    "production_inference": { "type": "string", "example": "active" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No model weights loaded" }
+        }
+      }
+    },
+    "/api/v1/controls/undistort": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Toggle Viewer Lens Undistortion",
+        "operationId": "toggle_undistort",
+        "description": "Toggles lens undistortion in the web viewer while production undistortion runs continuously.",
+        "responses": {
+          "200": {
+            "description": "Updated viewer undistort state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "viewer_undistort": { "type": "boolean" },
+                    "undistort_enabled": { "type": "boolean" },
+                    "production_undistort": { "type": "string", "example": "active" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/controls/roi": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Toggle or Configure ROI Filter",
+        "operationId": "toggle_roi",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ROIPayload" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated ROI filter configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "roi_filter": { "type": "boolean" },
+                    "roi_enabled": { "type": "boolean" },
+                    "cam1": { "type": "object", "additionalProperties": { "type": "integer" } },
+                    "cam2": { "type": "object", "additionalProperties": { "type": "integer" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/controls/production": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Toggle Production Inference Loop",
+        "operationId": "toggle_production",
+        "responses": {
+          "200": {
+            "description": "Updated production mode",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "production_enabled": { "type": "boolean" },
+                    "run_mode": { "type": "string", "enum": ["production", "stream_only"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/controls/rotate": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Rotate Camera",
+        "operationId": "rotate_camera",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RotatePayload" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated camera rotation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cam": { "type": "string" },
+                    "rotation": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/controls/flip": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Flip Camera",
+        "operationId": "flip_camera",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/FlipPayload" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated camera flip flags",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cam": { "type": "string" },
+                    "flip_h": { "type": "boolean" },
+                    "flip_v": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/controls/confidence": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Set Confidence Threshold",
+        "operationId": "set_confidence",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ConfidencePayload" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated confidence threshold",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "confidence_threshold": { "type": "number" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/capture/pair": {
+      "post": {
+        "tags": ["Controls"],
+        "summary": "Capture Synchronized Camera Pair",
+        "operationId": "trigger_pair_capture",
+        "responses": {
+          "200": { "description": "Snapshot pair saved" },
+          "500": { "description": "Capture failed" }
+        }
+      }
+    },
+    "/api/v1/sap/catalog": {
+      "get": {
+        "tags": ["MES"],
+        "summary": "Get SAP Material Catalog",
+        "operationId": "get_sap_catalog",
+        "responses": {
+          "200": {
+            "description": "Active SAP material mappings",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "type": "object" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model/reload": {
+      "post": {
+        "tags": ["Model"],
+        "summary": "Reload YOLO Model Weights",
+        "operationId": "reload_model_weights",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ModelReloadPayload" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Model reloaded" },
+          "400": { "description": "Model swap failed" }
+        }
+      }
+    },
+    "/api/v1/dataset/batches": {
+      "get": {
+        "tags": ["Dataset"],
+        "summary": "List Dataset Batches",
+        "operationId": "list_batches",
+        "responses": {
+          "200": {
+            "description": "Available extracted frame batches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/BatchInfo" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mes/predictions": {
+      "get": {
+        "tags": ["MES"],
+        "summary": "Get Recent DB Predictions",
+        "operationId": "get_predictions",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 50, "minimum": 1, "maximum": 500 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Recent finalized detection_logs rows" }
+        }
+      }
+    },
+    "/api/v1/mes/summary": {
+      "get": {
+        "tags": ["MES"],
+        "summary": "Get MES Summary",
+        "operationId": "get_summary",
+        "responses": {
+          "200": { "description": "Aggregated detection counts from DB" }
+        }
+      }
+    },
+    "/api/v1/mes/live_log": {
+      "get": {
+        "tags": ["MES"],
+        "summary": "Get Live Detection Log",
+        "operationId": "get_live_log",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 50, "minimum": 1, "maximum": 200 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Ordered slice of recent in-memory finalized detections" }
+        }
+      }
+    },
+    "/api/v1/mes/active": {
+      "get": {
+        "tags": ["MES"],
+        "summary": "Get Active Detections Under Cameras",
+        "operationId": "get_active_detections",
+        "responses": {
+          "200": {
+            "description": "Live active detections for cam1 and cam2",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ActiveDetectionsResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CameraHealth": {
+        "type": "object",
+        "properties": {
+          "fps": { "type": "number", "default": 0.0 },
+          "online": { "type": "boolean", "default": false },
+          "reconnects": { "type": "integer", "default": 0 },
+          "frame_age_sec": { "type": "number", "default": 999.0 }
+        }
+      },
+      "StationHealth": {
+        "type": "object",
+        "required": ["status", "timestamp", "run_mode", "cam1", "cam2", "model_name", "model_version", "gpu_vram_mb", "disk_free_gb"],
+        "properties": {
+          "status": { "type": "string" },
+          "timestamp": { "type": "number" },
+          "run_mode": { "type": "string" },
+          "cam1": { "$ref": "#/components/schemas/CameraHealth" },
+          "cam2": { "$ref": "#/components/schemas/CameraHealth" },
+          "model_name": { "type": "string" },
+          "model_version": { "type": "string" },
+          "model_loaded": { "type": "boolean", "default": false },
+          "model_status": { "type": "string", "default": "active" },
+          "viewer_ai": { "type": "boolean", "default": true },
+          "viewer_undistort": { "type": "boolean", "default": true },
+          "roi_filter": { "type": "boolean", "default": false },
+          "production_enabled": { "type": "boolean", "default": true },
+          "gpu_vram_mb": { "type": "integer" },
+          "disk_free_gb": { "type": "number" }
+        }
+      },
+      "BatchInfo": {
+        "type": "object",
+        "required": ["batch_id", "camera", "timestamp", "total_frames", "labeled_frames", "progress_pct", "status"],
+        "properties": {
+          "batch_id": { "type": "string" },
+          "camera": { "type": "string", "enum": ["front", "back", "unspecified"] },
+          "timestamp": { "type": "string" },
+          "total_frames": { "type": "integer" },
+          "labeled_frames": { "type": "integer" },
+          "progress_pct": { "type": "number" },
+          "status": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "DONE"] }
+        }
+      },
+      "RotatePayload": {
+        "type": "object",
+        "required": ["cam", "rotation"],
+        "properties": {
+          "cam": { "type": "string", "enum": ["cam1", "cam2"] },
+          "rotation": { "type": "integer", "example": 270 }
+        }
+      },
+      "FlipPayload": {
+        "type": "object",
+        "required": ["cam"],
+        "properties": {
+          "cam": { "type": "string", "enum": ["cam1", "cam2"] },
+          "flip_h": { "type": "boolean", "nullable": true },
+          "flip_v": { "type": "boolean", "nullable": true }
+        }
+      },
+      "ModelReloadPayload": {
+        "type": "object",
+        "required": ["model_path"],
+        "properties": {
+          "model_path": { "type": "string" }
+        }
+      },
+      "ConfidencePayload": {
+        "type": "object",
+        "required": ["threshold"],
+        "properties": {
+          "threshold": { "type": "number", "minimum": 0.01, "maximum": 1.0, "example": 0.65 }
+        }
+      },
+      "ROIPayload": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean", "nullable": true },
+          "cam1": { "type": "object", "additionalProperties": { "type": "integer" }, "nullable": true },
+          "cam2": { "type": "object", "additionalProperties": { "type": "integer" }, "nullable": true }
+        }
+      },
+      "ActiveDetectionItem": {
+        "type": "object",
+        "properties": {
+          "partName": { "type": "string" },
+          "confidence": { "type": "number" },
+          "sapMaterialCode": { "type": "string" },
+          "color": { "type": "string" },
+          "sizeClass": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "integer" } },
+          "obb_corners": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } }, "nullable": true }
+        }
+      },
+      "ActiveDetectionsResponse": {
+        "type": "object",
+        "properties": {
+          "cam1": { "type": "array", "items": { "$ref": "#/components/schemas/ActiveDetectionItem" } },
+          "cam2": { "type": "array", "items": { "$ref": "#/components/schemas/ActiveDetectionItem" } },
+          "has_part_cam1": { "type": "boolean" },
+          "has_part_cam2": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

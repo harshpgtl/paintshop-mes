@@ -1,0 +1,51 @@
+name: Build & Release Frontend
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies and build standalone
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package lean standalone bundle
+        run: |
+          mkdir -p dist/paintshopmes-frontend/.next/static
+          cp -r .next/standalone/. dist/paintshopmes-frontend/
+          cp -r .next/static/. dist/paintshopmes-frontend/.next/static/
+          if [ -d public ]; then
+            cp -r public dist/paintshopmes-frontend/
+          fi
+          tar -czf paintshopmes-frontend.tar.gz -C dist paintshopmes-frontend
+
+      - name: Publish versioned GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            VERSION="${{ github.ref_name }}"
+          else
+            VERSION="v$(date -u +%Y.%m.%d)-${{ github.run_number }}"
+          fi
+          gh release create "$VERSION" paintshopmes-frontend.tar.gz \
+            --title "PaintShopMES $VERSION" \
+            --notes "Automated production build (${{ github.sha }})"

@@ -1,0 +1,25 @@
+meta {
+  name: Capture Pair Data
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/capture/pair
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.files: isDefined
+}
+
+docs {
+  Atomically captures synchronized high-resolution pair frames from both cameras to external storage for ground edge-case capture.
+}

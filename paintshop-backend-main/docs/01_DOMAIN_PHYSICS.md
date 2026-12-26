@@ -1,0 +1,33 @@
+- We are a manufacturing firm ODM (PGTL Bhiwadi) and produce different category slabs of AC like 18'' ODU, 20'' ODU, 20'' Polar ODU, 22'' ODU, Window AC
+- Each ODU requires 6 painted parts to assemble an ODU, and 2 painted parts to assemble a window ac
+- Part painting happens in paint shop which 
+- Overhead conveyor runs at 4.5m/minute
+- Overhead conveyor carries multiple parts of AC ODU, Window AC
+- Part swinging (sway) is noticeably less, generally stable in inspection area
+- Parts are hung at different angles at times so oriented
+- PGTL Bhiwadi produces 400 painted parts/hour nearly unless conveyor is broken, in-maintenance or stopped for workers to unload the parts properly
+- There are very less times different different slabs are mixed between. If 2 or more AC slabs are to be produced on the same day, they will leave some hanger generally 3-4 in conveyor empty to separate slabs
+- each part loaded in loading area takes about 2 hours to reach unloading area where our camera inspection system is setup
+- we utilize 3-4 powdercoat colors for different vendors - colors(pale cream, wangrey, offwhite, pale white) | vendors(voltas, whirlpool, etc)
+- conveyor hooks are 200mm separated each, that is 1200mm horizontal separation between where each hanger in hung
+- this 1200mm separation allows each part stack doesnt class with each other and maintain appropriate distance
+- vertical height between ground and and hanger is nearly 2m in part loading and unloading area
+- we have 2 types of hanger - single side hanger, double side hanger
+- some big parts like window cabinet, window base are hung singly, while usually most other parts are hung in different type of stacks
+- workers do follow SOP though there may be multiple possible stack combinations are used to hang parts
+- our camera are setup and installed in unloading area where after conveyor reaches the 2nd floor and swing stabilizes and before unloading is done by workers
+- we are following a 2 camera setup - 1 camera installed at back, 1 camera installed in front | set exactly oppoisite to each other line of sight | this catches both sides of information and we dont have to guess the other side
+- parts are nearly 1.8m horizontal ground distance from each camera
+- camera are installed in portait orientation to completely capture vertical view of conveyor and part stack 
+- camera are not installed landscape view because there will be extra left and right data that is unusable moreover reducing vertical view
+- if single hanger hung parts are being produced so camera setup will see both sides of parts
+- if double hanger hung parts are being produced so camera setup will see one side each of hanger side stack
+- exceptions exist for example double hanger - 3, 2 hung parts so front camera will see 2 part front possibly and back camera sees 3 part front possibly but front camera will also see recessed 3 part from back side
+- part swinging can be handled with high shutter speed of camera or at annotation level with OBB as the conveyor speed is slow (4.5m/min) and swing speed is also low 
+- all parts produced have visible appearance differences
+- between 20'' ODU slab and 20'' Polar ODU slab - front, sideL, valve plate are shared parts, while base, sideR, top are different for these 2 slabs
+
+- camera have fisheye lens effect on edges and corners also known as barrel distortion so it is resolved using general 1080p camera calibration matrix implemented inside openCV instead of accurate calibration using charuco board
+- as polar 20'' top and 20'' top looks nearly similar with minute difference, HQ camera quality like 4MP captures easily or proper lighting can help. 2MP camera with bad lighting is worse for such edge cases
+- we are utilising a 4MP resolution camera with fixed length to fix Intrinsic variables of image formation, and fixing each camera at 1.8m ground horizontal distance from object conveyor projection to fix Extrinsic variables of image formation, as constantly moving camera results in inaccurate size and metrology for part detection and classification
+- camera calibration and homography with hungarian bipartite matching allows us to handle double counting more reliably

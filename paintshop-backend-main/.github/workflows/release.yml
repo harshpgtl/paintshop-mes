@@ -1,0 +1,31 @@
+name: Build Lean Backend Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package flume_backend_release.tar.gz
+        run: |
+          tar -czf flume_backend_release.tar.gz \
+            --exclude="__pycache__" \
+            --exclude="*.pyc" \
+            --exclude=".env" \
+            app.py requirements.txt config core mes vision web migrations tools/record.py
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: paintshop-backend v1.0.${{ github.run_number }}
+          files: flume_backend_release.tar.gz
+          make_latest: true

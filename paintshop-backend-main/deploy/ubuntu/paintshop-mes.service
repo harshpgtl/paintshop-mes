@@ -1,0 +1,15 @@
+[Unit]
+Description=PaintShopMES Next.js Frontend
+After=flume-inference.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/paintshop-mes
+ExecStart=/usr/bin/npm run start -- --port 3000
+Restart=always
+RestartSec=3
+AllowedCPUs=0-7
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

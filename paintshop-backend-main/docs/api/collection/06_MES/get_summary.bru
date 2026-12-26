@@ -1,0 +1,23 @@
+meta {
+  name: Shift Production Summary
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/mes/summary
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Returns aggregated counts grouped by part type, size class, and paint color for the current shift.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Get Live Log
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/mes/live_log?limit=50
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 50
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Returns an ordered slice of recent finalized detections from the in-memory live log (limit 1-200).
+}

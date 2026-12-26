@@ -1,0 +1,19 @@
+meta {
+  name: Stream Cam 2 (Back)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/stream/cam2
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: multipart/x-mixed-replace
+}
+
+docs {
+  Live MJPEG stream for Camera 2 (Back portrait camera) with overlay annotations.
+}

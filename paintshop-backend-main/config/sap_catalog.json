@@ -1,0 +1,46 @@
+{
+  "mappings": [
+    {
+      "part_type": "front",
+      "size_class": "1.5T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008291",
+      "description": "ODU Front Panel 1.5 Ton Powdercoated Pure White"
+    },
+    {
+      "part_type": "front",
+      "size_class": "2.0T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008292",
+      "description": "ODU Front Panel 2.0 Ton Powdercoated Pure White"
+    },
+    {
+      "part_type": "sideR",
+      "size_class": "1.5T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008311",
+      "description": "ODU Right Side Panel 1.5 Ton Pure White"
+    },
+    {
+      "part_type": "sideR",
+      "size_class": "2.0T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008312",
+      "description": "ODU Right Side Panel 2.0 Ton Pure White"
+    },
+    {
+      "part_type": "sideL",
+      "size_class": "1.5T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008321",
+      "description": "ODU Left Side Panel 1.5 Ton Pure White"
+    },
+    {
+      "part_type": "sideL",
+      "size_class": "2.0T",
+      "color": "PURE_WHITE",
+      "sap_code": "SAP-41008322",
+      "description": "ODU Left Side Panel 2.0 Ton Pure White"
+    }
+  ]
+}

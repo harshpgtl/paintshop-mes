@@ -1,0 +1,23 @@
+meta {
+  name: SAP SKU Catalog
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/sap/catalog
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Returns the deterministic master mapping table between part type, size variant, paint color, and ERP SAP SKU code.
+}

@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+storage.db
+logs/*.log
+data/captures/*.jpg
+!data/captures/.gitkeep
+.env
+
+# Raw inspection videos
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+videos/
+
+# Util inputs, extracted frames, and index manifests
+util/videos/*
+!util/videos/.gitkeep
+
+util/frames/*
+!util/frames/.gitkeep
+util/frames/front/*
+!util/frames/front/.gitkeep
+util/frames/back/*
+!util/frames/back/.gitkeep
+util/frames/unspecified/*
+!util/frames/unspecified/.gitkeep
+
+util/index/*
+!util/index/.gitkeep
+
+# Annotation and dataset directories
+dataset*/
+runs/
+mlruns/
+*.db
+*.pt
+models/
+flume-bruno-collection/*.jpg

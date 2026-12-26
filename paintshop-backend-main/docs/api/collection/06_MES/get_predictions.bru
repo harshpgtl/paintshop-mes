@@ -1,0 +1,23 @@
+meta {
+  name: Recent Predictions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/mes/predictions?limit=50
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Fetches recent part detections, SAP SKU codes, confidence scores, and timestamps from the SQLite inspection database.
+}

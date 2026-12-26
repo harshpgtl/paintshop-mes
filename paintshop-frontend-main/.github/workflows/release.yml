@@ -1,0 +1,41 @@
+name: Build Lean Frontend Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Stage and package paintshopmes-frontend.tar.gz
+        run: |
+          mkdir -p dist/paintshopmes-frontend/.next/static
+          cp -r .next/standalone/. dist/paintshopmes-frontend/
+          cp -r .next/static/. dist/paintshopmes-frontend/.next/static/
+          if [ -d public ]; then cp -r public dist/paintshopmes-frontend/public; fi
+          tar -czf paintshopmes-frontend.tar.gz -C dist paintshopmes-frontend
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: paintshop-frontend v1.0.${{ github.run_number }}
+          files: paintshopmes-frontend.tar.gz
+          make_latest: true

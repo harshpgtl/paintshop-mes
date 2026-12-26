@@ -1,0 +1,23 @@
+meta {
+  name: List Annotation Batches
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/dataset/batches
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lists all extracted dataset video batches, total frames, labeled counts, and completion progress percentages.
+}

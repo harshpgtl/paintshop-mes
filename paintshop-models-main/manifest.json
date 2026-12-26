@@ -1,0 +1,119 @@
+{
+  "active_version": "v6.0.0",
+  "active_path": "best.pt",
+  "active_sha256": "7dc96557f75097b4aeb9703e7b5cd0196b6b97138749b755f5118f58434d1c9e",
+  "versions": {
+    "v4.0.0": {
+      "path": "archive/v4.0.0_yolo11n_2026-11-28.pt",
+      "legacy_name": "wsl2_v4",
+      "sha256": "8e22a5a3ba22810acaeac7a718b2f1bf70b28e774190ff948149490679207921",
+      "size_bytes": 5611656,
+      "trained_at": "2026-11-28T10:26:10+05:30",
+      "git_branch": "feature/wsl2-speedup",
+      "git_commit": "b22c513",
+      "mlflow_run_id": "dca759673e5d4acab15ed43fa4a4ec26",
+      "params": {
+        "runner": "wsl2_ubuntu_ext4",
+        "distro": "Ubuntu-24.04",
+        "base_model": "yolo11n-obb.pt",
+        "epochs": 35,
+        "batch_size": 16,
+        "imgsz": 640,
+        "device": "0",
+        "workers": 6,
+        "cache": true,
+        "amp": true,
+        "plots": false,
+        "pre_resize": true,
+        "val_interval": 5,
+        "cudnn_benchmark": false,
+        "data_yaml": "D:\\PaintShopData\\yolo_dataset_640\\data.yaml"
+      },
+      "metrics": {
+        "total_duration_sec": 76.52,
+        "avg_epoch_sec": 2.186,
+        "peak_vram_mb": 2152.45,
+        "metrics/precision_B": 0.9232311067023375,
+        "metrics/recall_B": 0.9423249949462958,
+        "metrics/mAP50_B": 0.9717643318275956,
+        "metrics/mAP50-95_B": 0.8762807087036741,
+        "fitness": 0.8762807087036741
+      }
+    },
+    "v5.0.0": {
+      "path": "archive/v5.0.0_yolo11n_2026-11-28.pt",
+      "legacy_name": "wsl2_v5",
+      "sha256": "a60687836e69bfbd7728d4bfd79ebd727a853f7865b40ba8f78de0dedce31118",
+      "size_bytes": 5611656,
+      "trained_at": "2026-11-28T11:31:19+05:30",
+      "git_branch": "feature/wsl2-speedup",
+      "git_commit": "b22c513",
+      "mlflow_run_id": "67c5b15b1ff84aa3a9ded0376f44a213",
+      "params": {
+        "runner": "wsl2_ubuntu_ext4",
+        "distro": "Ubuntu-24.04",
+        "base_model": "yolo11n-obb.pt",
+        "epochs": 35,
+        "batch_size": 16,
+        "imgsz": 640,
+        "device": "0",
+        "workers": 6,
+        "cache": true,
+        "amp": true,
+        "plots": false,
+        "pre_resize": true,
+        "val_interval": 5,
+        "cudnn_benchmark": false,
+        "data_yaml": "D:\\PaintShopData\\yolo_dataset_640\\data.yaml"
+      },
+      "metrics": {
+        "total_duration_sec": 78.734,
+        "avg_epoch_sec": 2.25,
+        "peak_vram_mb": 2146.08,
+        "metrics/precision_B": 0.9292050522373736,
+        "metrics/recall_B": 0.9473406225840499,
+        "metrics/mAP50_B": 0.9872429550647372,
+        "metrics/mAP50-95_B": 0.9201020179732378,
+        "fitness": 0.9201020179732378
+      }
+    },
+    "v6.0.0": {
+      "path": "best.pt",
+      "legacy_name": "wsl2_optim",
+      "sha256": "7dc96557f75097b4aeb9703e7b5cd0196b6b97138749b755f5118f58434d1c9e",
+      "size_bytes": 19750408,
+      "trained_at": "2026-12-04T16:17:24+05:30",
+      "git_branch": "main",
+      "git_commit": "16e3e7f",
+      "mlflow_run_id": "b9e8bbe3bda3440b8f048f80c52e24d0",
+      "params": {
+        "runner": "wsl2_ubuntu_ext4",
+        "distro": "Ubuntu-24.04",
+        "base_model": "yolo11s-obb.pt",
+        "classes": "front_20, sidel_20, valve_20, top_20, base_20, sider_20_small, sider_20_big, top_20_polar, base_20_polar, sider_20_polar, base_w, cabinet",
+        "epochs": 40,
+        "batch_size": 16,
+        "imgsz": 640,
+        "device": "0",
+        "workers": 6,
+        "cache": true,
+        "amp": true,
+        "plots": false,
+        "pre_resize": true,
+        "val_interval": 5,
+        "cudnn_benchmark": false,
+        "data_yaml": "D:\\PaintShopData\\yolo_dataset_640\\data.yaml"
+      },
+      "metrics": {
+        "total_duration_sec": 273.875,
+        "avg_epoch_sec": 6.847,
+        "peak_vram_mb": 3901.4,
+        "metrics/precision_B": 0.9405277113206396,
+        "metrics/recall_B": 0.9654040763440023,
+        "metrics/mAP50_B": 0.9854318959804157,
+        "metrics/mAP50-95_B": 0.9297642028759444,
+        "fitness": 0.9297642028759444
+      }
+    }
+  }
+}

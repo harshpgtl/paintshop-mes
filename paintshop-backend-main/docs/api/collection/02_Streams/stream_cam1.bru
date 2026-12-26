@@ -1,0 +1,19 @@
+meta {
+  name: Stream Cam 1 (Front)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/stream/cam1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: multipart/x-mixed-replace
+}
+
+docs {
+  Live MJPEG stream for Camera 1 (Front portrait camera) with overlay annotations.
+}

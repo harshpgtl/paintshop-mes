@@ -1,0 +1,32 @@
+# Local configuration and credentials
+**/.env
+**/.env.*
+!**/.env.example
+
+# Installed dependencies and generated frontend output
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/*.tsbuildinfo
+
+# Python caches and local runtime data
+**/__pycache__/
+**/*.py[cod]
+**/*.db
+**/logs/*.log
+**/runs/
+**/mlruns/
+
+# Trained model weights and raw inspection media
+**/*.pt
+**/*.onnx
+**/*.mp4
+**/*.mov
+**/*.mkv
+**/*.avi
+**/*.m4v
+
+# OS/editor files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+meta {
+  name: Rotate Camera
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/rotate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "cam": "cam1",
+    "rotation": 270
+  }
+}
+
+docs {
+  Dynamically rotates video stream orientation (0, 90, 180, 270 degrees) without pipeline restart.
+}

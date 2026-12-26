@@ -1,0 +1,31 @@
+name: Build Models Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify best.pt matches manifest.json
+        run: |
+          python3 -c "import json, hashlib; m=json.load(open('manifest.json')); actual=hashlib.sha256(open('best.pt','rb').read()).hexdigest(); assert actual==m['active_sha256'], f'SHA256 mismatch: {actual} != {m[\"active_sha256\"]}'; print('Verified best.pt:', actual)"
+
+      - name: Package latest model release
+        run: |
+          tar -czf paintshop_models_release.tar.gz best.pt manifest.json
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: paintshop-model v1.0.${{ github.run_number }}
+          files: paintshop_models_release.tar.gz
+          make_latest: true

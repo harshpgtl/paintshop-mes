@@ -1,0 +1,31 @@
+meta {
+  name: Set Confidence Threshold
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/controls/confidence
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "threshold": 0.65
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.confidence_threshold: eq 0.65
+}
+
+docs {
+  Dynamically updates the active YOLO detection confidence threshold in real time during production runs.
+}
